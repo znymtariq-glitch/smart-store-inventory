@@ -4,384 +4,498 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b43">
 <title>الجرد المتجري الذكي</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f6f3;color:#26382e;font-family:Arial}
-header{background:#176b43;color:white;text-align:center;padding:20px}
-main{max-width:900px;margin:auto;padding:12px}
-nav{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}
-button{background:#176b43;color:white;border:0;padding:12px;border-radius:8px;cursor:pointer}
-nav button{flex:1}
-.card{background:white;padding:16px;border-radius:12px;margin-bottom:14px}
-h3,h4{color:#176b43}
-input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd5ce;border-radius:8px;font-size:16px}
-label{font-weight:bold}
+body{margin:0;background:#f2f6f3;color:#26382e;font-family:Arial,sans-serif}
+header{background:#176b43;color:white;padding:20px 15px;text-align:center}
+header h2{margin:0 0 7px}
+header p{margin:0;font-size:13px}
+nav{display:flex;gap:7px;padding:10px;background:white;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav button{white-space:nowrap}
+button{border:0;border-radius:9px;padding:12px 15px;background:#176b43;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#e5eee8;color:#176b43}
+button.danger{background:#b83232}
+button:disabled{opacity:.5}
+main{max-width:850px;margin:auto;padding:12px}
+section{display:none}
+section.active{display:block}
+.card{background:white;border-radius:13px;padding:15px;margin:12px 0;box-shadow:0 2px 9px #0000000b}
+h3{margin:0 0 14px;color:#176b43}
+label{display:block;font-size:14px;margin:12px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:8px;font-size:16px;background:white}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-table{width:100%;border-collapse:collapse;min-width:500px}
-th,td{border:1px solid #ddd;padding:9px;text-align:center}
-th{background:#e2eee6}
-.table-wrap{overflow-x:auto}
-.hidden{display:none}
-.danger{background:#b33333}
-.secondary{background:#426b8a}
-.notice{background:#eaf5ed;padding:12px;border-radius:8px}
-video{width:100%;border-radius:10px}
-.unit-box{background:#f5faf6;padding:12px;border-radius:9px;margin:10px 0}
-@media(max-width:500px){.row{grid-template-columns:1fr}}
-@media print{nav,.no-print,header p{display:none!important}}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1}
+.small{font-size:12px;color:#65756b}
+.result{padding:12px;background:#edf6ef;border-radius:9px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 5px;border-bottom:1px solid #e5ebe6;text-align:center}
+th{background:#edf5ef;color:#176b43}
+.tablewrap{overflow-x:auto}
+.badge{background:#e5f3e9;color:#176b43;padding:4px 7px;border-radius:6px}
+#cameraBox{display:none;background:#111;border-radius:12px;padding:8px;margin-top:10px}
+video{width:100%;max-height:300px;border-radius:8px}
+.empty{text-align:center;color:#7a887f;padding:20px}
+.total{font-size:20px;color:#176b43;font-weight:bold}
+footer{text-align:center;color:#87938b;padding:20px;font-size:12px}
+@media(max-width:500px){.row{grid-template-columns:1fr 1fr}nav button{padding:10px;font-size:13px}}
+@media print{header,nav,.no-print,footer{display:none!important}body{background:white}.card{box-shadow:none}section{display:none!important}#report{display:block!important}}
 </style>
 </head>
 <body>
 
 <header>
 <h2>الجرد المتجري الذكي</h2>
-<p>إدارة المنتجات والجرد بالباركود</p>
+<p>إدارة المنتجات والجرد بسهولة باستخدام الباركود</p>
 </header>
 
-<main>
 <nav class="no-print">
-<button onclick="page('products')">إدارة المنتجات</button>
-<button onclick="page('inventory')">إنشاء الجرد</button>
-<button onclick="page('reports')">التقارير</button>
+<button onclick="showPage('products')">إدارة المنتجات</button>
+<button onclick="showPage('inventory')">الجرد</button>
+<button onclick="showPage('report')">التقرير</button>
 </nav>
 
-<section id="products">
+<main>
+
+<section id="products" class="active">
 <div class="card">
-<h3>إضافة منتج</h3>
+<h3>إضافة صنف جديد</h3>
+
+<label>باركود الصنف</label>
+<div class="row">
+<input id="barcode" placeholder="امسح الباركود أو اكتبه">
+<button onclick="startCamera('barcode')">📷 تصوير الباركود</button>
+</div>
 
 <label>اسم الصنف</label>
-<input id="name" placeholder="اسم المنتج">
+<input id="productName" placeholder="مثال: بسكويت">
 
 <label>المجموعة</label>
-<input id="category" placeholder="مثلاً بسكويت">
+<input id="category" placeholder="مثال: بسكويت، عصائر، منظفات" list="categories">
+<datalist id="categories">
+<option value="بسكويت"><option value="عصائر">
+<option value="حلويات"><option value="مواد غذائية">
+<option value="منظفات"><option value="أخرى">
+</datalist>
 
-<h4>الوحدات وتقسيمها</h4>
-
-<div class="unit-box">
+<div class="row">
+<div>
 <label>باركود الحبة</label>
-<input id="pieceCode" placeholder="باركود الحبة">
-
-<label>عدد الحبات في الباكت</label>
-<input id="packCount" type="number" min="1" value="12">
+<input id="pieceBarcode" placeholder="اختياري">
 </div>
-
-<div class="unit-box">
+<div>
 <label>باركود الباكت</label>
-<input id="packCode" placeholder="باركود الباكت">
-
-<label>عدد الباكت في الكرتون</label>
-<input id="cartonCount" type="number" min="1" value="10">
+<input id="packBarcode" placeholder="اختياري">
+</div>
 </div>
 
-<div class="unit-box">
+<div class="row">
+<div>
 <label>باركود الكرتون</label>
-<input id="cartonCode" placeholder="باركود الكرتون">
+<input id="cartonBarcode" placeholder="اختياري">
+</div>
+<div>
+<label>عدد الحبات في الباكت</label>
+<input id="piecesPerPack" type="number" min="1" value="1">
+</div>
 </div>
 
-<p class="notice" id="conversion">
-الكرتون يحتوي على 120 حبة
-</p>
+<label>عدد الباكتات في الكرتون</label>
+<input id="packsPerCarton" type="number" min="1" value="1">
 
-<button onclick="saveProduct()">حفظ المنتج</button>
+<p class="small">يمكنك ترك باركود الوحدة غير المستخدمة فارغاً.</p>
+<div class="result" id="conversionPreview">الكرتون يحتوي على حبة واحدة</div>
+
+<div class="actions">
+<button onclick="saveProduct()">حفظ الصنف</button>
+<button class="secondary" onclick="clearProductForm()">تفريغ الحقول</button>
+</div>
 </div>
 
 <div class="card">
-<h3>المنتجات المحفوظة</h3>
-<input id="searchProducts" placeholder="ابحث عن منتج" oninput="showProducts()">
-<div class="table-wrap">
+<h3>الأصناف المسجلة</h3>
+<input id="productSearch" placeholder="ابحث باسم الصنف أو الباركود..." oninput="renderProducts()">
+<div class="tablewrap">
 <table>
-<thead>
-<tr><th>الصنف</th><th>المجموعة</th><th>الباركودات</th><th>حذف</th></tr>
-</thead>
-<tbody id="productRows"></tbody>
+<thead><tr><th>الصنف</th><th>المجموعة</th><th>الباركودات</th><th>إجراء</th></tr></thead>
+<tbody id="productsList"></tbody>
 </table>
 </div>
 </div>
 </section>
 
-<section id="inventory" class="hidden">
+<section id="inventory">
 <div class="card">
-<h3>عملية الجرد</h3>
-<input id="sessionName" placeholder="اسم عملية الجرد">
-<button onclick="startNewInventory()">بدء جرد جديد</button>
-<p id="sessionInfo"></p>
+<h3>إضافة كمية للجرد</h3>
+
+<label>امسح باركود الصنف</label>
+<div class="row">
+<input id="scanBarcode" placeholder="باركود الحبة أو الباكت أو الكرتون">
+<button onclick="startCamera('scanBarcode')">📷 تصوير</button>
 </div>
 
-<div class="card">
-<h3>مسح الباركود</h3>
-<input id="scanCode" placeholder="امسح الباركود هنا">
-<button onclick="lookup()">بحث</button>
-<button class="secondary" onclick="startCamera()">📷 الكاميرا</button>
-<div id="camera"></div>
+<div class="actions">
+<button onclick="findProduct()">بحث عن الصنف</button>
+</div>
 
-<div id="found" class="hidden notice">
-<h3 id="foundName"></h3>
-<p id="foundUnit"></p>
+<div id="foundProduct" class="result" style="display:none"></div>
+
+<div id="quantityArea" style="display:none">
+<label>الوحدة التي تجرد بها</label>
+<select id="countUnit"></select>
+
 <label>الكمية</label>
-<input id="quantity" type="number" min="0.01" step="any">
-<button onclick="addToInventory()">إضافة للجرد</button>
+<input id="countQuantity" type="number" min="0.001" step="any" placeholder="أدخل الكمية">
+
+<div class="actions">
+<button onclick="addInventory()">إضافة للجرد</button>
+</div>
 </div>
 </div>
 
 <div class="card">
-<h3>قائمة الجرد</h3>
-<div class="table-wrap">
+<h3>الأصناف التي تم جردها</h3>
+<div class="tablewrap">
 <table>
-<thead>
-<tr>
-<th>الصنف</th><th>الكمية</th><th>الوحدة</th><th>ما يعادلها بالحبة</th><th>حذف</th>
-</tr>
-</thead>
-<tbody id="inventoryRows"></tbody>
+<thead><tr><th>الصنف</th><th>الكمية المدخلة</th><th>المكافئ بالحبة</th><th>حذف</th></tr></thead>
+<tbody id="inventoryList"></tbody>
 </table>
+</div>
+<p>إجمالي الحبات: <span class="total" id="totalPieces">0</span></p>
+<div class="actions">
+<button class="danger" onclick="clearInventory()">مسح الجرد الحالي</button>
 </div>
 </div>
 </section>
 
-<section id="reports" class="hidden">
+<section id="report">
 <div class="card">
 <h3>تقرير الجرد</h3>
-<p id="reportTitle"></p>
-<p id="reportTotal"></p>
-<div class="table-wrap">
+<p class="small" id="reportDate"></p>
+<div class="tablewrap">
 <table>
-<thead><tr><th>الصنف</th><th>الكمية</th><th>الوحدة</th><th>ما يعادلها بالحبة</th></tr></thead>
-<tbody id="reportRows"></tbody>
+<thead><tr><th>الصنف</th><th>المجموعة</th><th>الكمية بالحبة</th></tr></thead>
+<tbody id="reportList"></tbody>
 </table>
 </div>
+<p>عدد الأصناف المجردة: <b id="reportCount">0</b></p>
+<p>إجمالي الكميات بالحبة: <b id="reportTotal">0</b></p>
+<div class="actions no-print">
 <button onclick="window.print()">طباعة التقرير</button>
-<button class="secondary" onclick="exportCSV()">تصدير Excel</button>
+<button class="secondary" onclick="downloadCSV()">تنزيل Excel CSV</button>
+</div>
 </div>
 </section>
+
+<div id="cameraBox" class="no-print">
+<video id="video" autoplay playsinline></video>
+<div class="actions">
+<button class="danger" onclick="stopCamera()">إغلاق الكاميرا</button>
+</div>
+<p class="small" style="color:white">وجّه الكاميرا نحو الباركود.</p>
+</div>
+
 </main>
 
+<footer>الجرد المتجري الذكي</footer>
+
 <script>
-let products=JSON.parse(localStorage.getItem("smartProducts")||"[]");
-let entries=JSON.parse(localStorage.getItem("smartEntries")||"[]");
-let session=localStorage.getItem("smartSession")||"";
-let selected=null,stream=null,scanning=false,detector=null;
+const PRODUCT_KEY = "smart_inventory_products_v3";
+const COUNT_KEY = "smart_inventory_counts_v3";
 
-function save(){
- localStorage.setItem("smartProducts",JSON.stringify(products));
- localStorage.setItem("smartEntries",JSON.stringify(entries));
- localStorage.setItem("smartSession",session);
+let products = JSON.parse(localStorage.getItem(PRODUCT_KEY) || "[]");
+let counts = JSON.parse(localStorage.getItem(COUNT_KEY) || "[]");
+let selectedProduct = null;
+let cameraStream = null;
+let cameraTarget = null;
+let cameraTimer = null;
+let editingId = null;
+
+function saveData(){
+ localStorage.setItem(PRODUCT_KEY,JSON.stringify(products));
+ localStorage.setItem(COUNT_KEY,JSON.stringify(counts));
 }
 
-function v(id){return document.getElementById(id).value.trim()}
-
-function page(id){
+function showPage(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="products")renderProducts();
+ if(id==="inventory")renderInventory();
+ if(id==="report")renderReport();
  stopCamera();
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- showProducts();showInventory();showReport();
 }
 
-function conversion(){
- let p=Number(v("packCount"))||0;
- let c=Number(v("cartonCount"))||0;
- document.getElementById("conversion").textContent=
- "الكرتون يحتوي على "+(p*c)+" حبة ("+c+" باكت)";
+function unitsOf(p){
+ const pp=Math.max(1,Number(p.piecesPerPack)||1);
+ const pc=Math.max(1,Number(p.packsPerCarton)||1);
+ return [
+  {name:"حبة",barcode:p.pieceBarcode,factor:1},
+  {name:"باكت",barcode:p.packBarcode,factor:pp},
+  {name:"كرتون",barcode:p.cartonBarcode,factor:pp*pc}
+ ];
 }
-["packCount","cartonCount"].forEach(id=>{
- document.getElementById(id).addEventListener("input",conversion);
-});
+
+function updatePreview(){
+ const pp=Math.max(1,Number(document.getElementById("piecesPerPack").value)||1);
+ const pc=Math.max(1,Number(document.getElementById("packsPerCarton").value)||1);
+ document.getElementById("conversionPreview").textContent=
+ "الباكت = "+pp+" حبة — الكرتون = "+(pp*pc)+" حبة";
+}
+document.getElementById("piecesPerPack").addEventListener("input",updatePreview);
+document.getElementById("packsPerCarton").addEventListener("input",updatePreview);
+
+function clearProductForm(){
+ editingId=null;
+ ["barcode","productName","category","pieceBarcode","packBarcode","cartonBarcode"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("piecesPerPack").value=1;
+ document.getElementById("packsPerCarton").value=1;
+ updatePreview();
+}
 
 function saveProduct(){
+ const name=document.getElementById("productName").value.trim();
+ const category=document.getElementById("category").value.trim();
+ const mainBarcode=document.getElementById("barcode").value.trim();
+ const pieceBarcode=document.getElementById("pieceBarcode").value.trim();
+ const packBarcode=document.getElementById("packBarcode").value.trim();
+ const cartonBarcode=document.getElementById("cartonBarcode").value.trim();
+ const pp=Number(document.getElementById("piecesPerPack").value);
+ const pc=Number(document.getElementById("packsPerCarton").value);
+
+ if(!name){alert("أدخل اسم الصنف");return}
+ if(!category){alert("أدخل مجموعة الصنف");return}
+ if(!Number.isFinite(pp)||pp<1||!Number.isFinite(pc)||pc<1){
+  alert("أدخل أعداد وحدات صحيحة");return;
+ }
+
+ const codes=[mainBarcode,pieceBarcode,packBarcode,cartonBarcode].filter(Boolean);
+ if(new Set(codes).size!==codes.length){alert("يوجد باركود مكرر في بيانات الصنف");return}
+ const duplicate=products.some(p=>p.id!==editingId &&
+  unitsOf(p).some(u=>u.barcode && codes.includes(u.barcode)));
+ if(duplicate){alert("هذا الباركود مسجل لصنف آخر");return}
+
  let p={
- id:Date.now(),
- name:v("name"),
- category:v("category"),
- units:[
- {name:"حبة",code:v("pieceCode"),factor:1},
- {name:"باكت",code:v("packCode"),factor:Number(v("packCount"))||1},
- {name:"كرتون",code:v("cartonCode"),factor:(Number(v("packCount"))||1)*(Number(v("cartonCount"))||1)}
- ],
- packCount:Number(v("packCount"))||1,
- cartonCount:Number(v("cartonCount"))||1
+  id:editingId||String(Date.now()),
+  name,category,
+  pieceBarcode:pieceBarcode||mainBarcode,
+  packBarcode,cartonBarcode,
+  piecesPerPack:pp,packsPerCarton:pc
  };
 
- if(!p.name||!p.units.some(u=>u.code)){
-  alert("أدخل اسم الصنف وباركود وحدة واحدة على الأقل");
-  return;
+ if(editingId){
+  products=products.map(x=>x.id===editingId?p:x);
+ }else{
+  products.push(p);
  }
-
- let codes=p.units.filter(u=>u.code).map(u=>u.code);
- if(new Set(codes).size!==codes.length){
-  alert("الباركود مكرر داخل المنتج");return;
- }
-
- if(codes.some(code=>products.some(old=>
- old.units.some(u=>u.code===code)))){
-  alert("هذا الباركود مسجل مسبقاً");return;
- }
-
- products.push(p);save();showProducts();
-
- ["name","category","pieceCode","packCode","cartonCode"]
- .forEach(id=>document.getElementById(id).value="");
-
- document.getElementById("packCount").value=12;
- document.getElementById("cartonCount").value=10;
- conversion();
- alert("تم حفظ المنتج");
+ saveData();
+ clearProductForm();
+ renderProducts();
+ alert("تم حفظ الصنف بنجاح");
 }
 
-function showProducts(){
- let q=v("searchProducts");
- let body=document.getElementById("productRows");
- body.innerHTML="";
- products.filter(p=>p.name.includes(q)||p.category.includes(q)).forEach(p=>{
-  let tr=document.createElement("tr");
-  [p.name,p.category,p.units.map(u=>u.name+": "+(u.code||"—")).join(" | ")]
-  .forEach(x=>{let td=document.createElement("td");td.textContent=x;tr.appendChild(td)});
-  let td=document.createElement("td");
-  let b=document.createElement("button");
-  b.textContent="حذف";b.className="danger";
-  b.onclick=()=>deleteProduct(p.id);
-  td.appendChild(b);tr.appendChild(td);body.appendChild(tr);
- });
+function renderProducts(){
+ const q=(document.getElementById("productSearch")?.value||"").trim().toLowerCase();
+ const list=document.getElementById("productsList");
+ const filtered=products.filter(p=>
+  (p.name+" "+p.category+" "+unitsOf(p).map(u=>u.barcode).join(" ")).toLowerCase().includes(q)
+ );
+ list.innerHTML=filtered.map(p=>`
+ <tr>
+ <td>${escapeHTML(p.name)}</td>
+ <td>${escapeHTML(p.category)}</td>
+ <td>${unitsOf(p).filter(u=>u.barcode).length}</td>
+ <td>
+ <button class="secondary" onclick="editProduct('${p.id}')">تعديل</button>
+ <button class="danger" onclick="deleteProduct('${p.id}')">حذف</button>
+ </td>
+ </tr>`).join("")||'<tr><td colspan="4">لا توجد أصناف</td></tr>';
+}
+
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ editingId=id;
+ document.getElementById("productName").value=p.name;
+ document.getElementById("category").value=p.category;
+ document.getElementById("barcode").value="";
+ document.getElementById("pieceBarcode").value=p.pieceBarcode||"";
+ document.getElementById("packBarcode").value=p.packBarcode||"";
+ document.getElementById("cartonBarcode").value=p.cartonBarcode||"";
+ document.getElementById("piecesPerPack").value=p.piecesPerPack;
+ document.getElementById("packsPerCarton").value=p.packsPerCarton;
+ updatePreview();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function deleteProduct(id){
- if(confirm("حذف المنتج؟")){
-  products=products.filter(p=>p.id!==id);save();showProducts();
- }
+ if(!confirm("هل تريد حذف هذا الصنف؟"))return;
+ products=products.filter(p=>p.id!==id);
+ saveData();renderProducts();
 }
 
-function startNewInventory(){
- let name=v("sessionName")||prompt("اسم عملية الجرد:");
- if(!name)return;
- if(entries.length&&!confirm("سيتم مسح الجرد الحالي. متابعة؟"))return;
- session=name;entries=[];save();showInventory();showReport();
+function findProduct(){
+ const code=document.getElementById("scanBarcode").value.trim();
+ if(!code){alert("امسح الباركود أولاً");return}
+ let found=null,unit=null;
+ for(const p of products){
+  const u=unitsOf(p).find(x=>x.barcode===code);
+  if(u){found=p;unit=u;break}
+ }
+ const box=document.getElementById("foundProduct");
+ const area=document.getElementById("quantityArea");
+ if(!found){
+  selectedProduct=null;box.style.display="block";
+  box.innerHTML="الصنف غير موجود. أضفه أولاً من إدارة المنتجات.";
+  area.style.display="none";return;
+ }
+ selectedProduct=found;
+ box.style.display="block";
+ box.innerHTML="<b>"+escapeHTML(found.name)+"</b><br>المجموعة: "+
+ escapeHTML(found.category)+"<br>الباركود يخص وحدة: "+unit.name;
+ const select=document.getElementById("countUnit");
+ select.innerHTML=unitsOf(found).filter(u=>u.barcode).map(u=>
+  `<option value="${u.name}" ${u.name===unit.name?"selected":""}>${u.name}</option>`
+ ).join("");
+ if(!select.options.length){
+  select.innerHTML=unitsOf(found).map(u=>`<option value="${u.name}">${u.name}</option>`).join("");
+ }
+ area.style.display="block";
+ document.getElementById("countQuantity").value="";
 }
 
-function lookup(){
- let code=v("scanCode");
- selected=null;
- for(let p of products){
-  let u=p.units.find(u=>u.code===code&&u.code);
-  if(u){selected={p,u};break;}
+function addInventory(){
+ if(!selectedProduct)return;
+ const qty=Number(document.getElementById("countQuantity").value);
+ if(!Number.isFinite(qty)||qty<=0){alert("أدخل كمية صحيحة");return}
+ const unit=document.getElementById("countUnit").value;
+ const u=unitsOf(selectedProduct).find(x=>x.name===unit);
+ const pieces=qty*u.factor;
+
+ let row=counts.find(x=>x.productId===selectedProduct.id);
+ if(row){
+  row.pieces+=pieces;
+  row.entries.push({qty,unit,pieces});
+ }else{
+  counts.push({
+   productId:selectedProduct.id,
+   name:selectedProduct.name,
+   category:selectedProduct.category,
+   pieces,
+   entries:[{qty,unit,pieces}]
+  });
  }
- let box=document.getElementById("found");
- box.classList.remove("hidden");
- if(!selected){
-  box.innerHTML="المنتج غير مسجل. أضفه أولاً من إدارة المنتجات.";
+ saveData();
+ document.getElementById("scanBarcode").value="";
+ document.getElementById("foundProduct").style.display="none";
+ document.getElementById("quantityArea").style.display="none";
+ selectedProduct=null;
+ renderInventory();
+ alert("تمت إضافة الكمية للجرد");
+}
+
+function renderInventory(){
+ const list=document.getElementById("inventoryList");
+ list.innerHTML=counts.map((x,i)=>`
+ <tr>
+ <td>${escapeHTML(x.name)}</td>
+ <td>${x.entries.map(e=>e.qty+" "+e.unit).join(" + ")}</td>
+ <td>${formatNumber(x.pieces)}</td>
+ <td><button class="danger" onclick="removeCount(${i})">حذف</button></td>
+ </tr>`).join("")||'<tr><td colspan="4">لم يتم تسجيل أي صنف بعد</td></tr>';
+ document.getElementById("totalPieces").textContent=
+ formatNumber(counts.reduce((s,x)=>s+x.pieces,0));
+}
+
+function removeCount(i){
+ counts.splice(i,1);saveData();renderInventory();
+}
+function clearInventory(){
+ if(!confirm("هل تريد مسح جميع كميات الجرد؟"))return;
+ counts=[];saveData();renderInventory();
+}
+
+function renderReport(){
+ const list=document.getElementById("reportList");
+ list.innerHTML=counts.map(x=>`
+ <tr><td>${escapeHTML(x.name)}</td>
+ <td>${escapeHTML(x.category)}</td>
+ <td>${formatNumber(x.pieces)}</td></tr>`).join("")||
+ '<tr><td colspan="3">لا توجد بيانات</td></tr>';
+ document.getElementById("reportCount").textContent=counts.length;
+ document.getElementById("reportTotal").textContent=
+ formatNumber(counts.reduce((s,x)=>s+x.pieces,0));
+ document.getElementById("reportDate").textContent=
+ "تاريخ التقرير: "+new Date().toLocaleString("ar");
+}
+
+function downloadCSV(){
+ const rows=[["الصنف","المجموعة","الكمية بالحبة"]];
+ counts.forEach(x=>rows.push([x.name,x.category,x.pieces]));
+ const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="تقرير-الجرد.csv";a.click();
+ URL.revokeObjectURL(url);
+}
+
+function formatNumber(n){
+ return Number(n.toFixed(3)).toLocaleString("ar");
+}
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function startCamera(target){
+ if(!("BarcodeDetector" in window)){
+  alert("المتصفح لا يدعم قراءة الباركود بالكاميرا. استخدم قارئ باركود أو أدخل الرقم يدوياً.");
   return;
  }
- document.getElementById("foundName").textContent=selected.p.name;
- document.getElementById("foundUnit").textContent=
- "الوحدة: "+selected.u.name+" — كل وحدة تعادل "+selected.u.factor+" حبة";
- box.innerHTML=`
- <h3>${safe(selected.p.name)}</h3>
- <p>الوحدة: ${safe(selected.u.name)}</p>
- <p>تعادل ${selected.u.factor} حبة</p>
- <label>الكمية</label>
- <input id="quantity" type="number" min="0.01" step="any">
- <button onclick="addToInventory()">إضافة للجرد</button>`;
-}
-
-function safe(x){
- return String(x||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function addToInventory(){
- if(!session){alert("ابدأ عملية الجرد أولاً");return}
- let qty=Number(document.getElementById("quantity").value);
- if(!selected||qty<=0){alert("أدخل كمية صحيحة");return}
- let old=entries.find(e=>e.productId===selected.p.id&&e.unit===selected.u.name);
- if(old)old.quantity+=qty;
- else entries.push({
- productId:selected.p.id,name:selected.p.name,
- category:selected.p.category,unit:selected.u.name,
- factor:selected.u.factor,quantity:qty
- });
- save();selected=null;
- document.getElementById("scanCode").value="";
- document.getElementById("found").classList.add("hidden");
- showInventory();showReport();
-}
-
-function showInventory(){
- let body=document.getElementById("inventoryRows");
- body.innerHTML="";
- entries.forEach((e,i)=>{
-  let tr=document.createElement("tr");
-  [e.name,e.quantity,e.unit,e.quantity*e.factor]
-  .forEach(x=>{let td=document.createElement("td");td.textContent=x;tr.appendChild(td)});
-  let td=document.createElement("td"),b=document.createElement("button");
-  b.textContent="حذف";b.className="danger";
-  b.onclick=()=>{entries.splice(i,1);save();showInventory();showReport()};
-  td.appendChild(b);tr.appendChild(td);body.appendChild(tr);
- });
- document.getElementById("sessionInfo").textContent="عملية الجرد: "+(session||"لم تبدأ");
-}
-
-function showReport(){
- let body=document.getElementById("reportRows");
- body.innerHTML="";
- let total=0;
- entries.forEach(e=>{
-  let pieces=e.quantity*e.factor;total+=pieces;
-  let tr=document.createElement("tr");
-  [e.name,e.quantity,e.unit,pieces]
-  .forEach(x=>{let td=document.createElement("td");td.textContent=x;tr.appendChild(td)});
-  body.appendChild(tr);
- });
- document.getElementById("reportTitle").textContent="عملية الجرد: "+(session||"لا توجد عملية");
- document.getElementById("reportTotal").textContent="إجمالي ما يعادل الحبات: "+total;
-}
-
-function exportCSV(){
- if(!entries.length){alert("لا توجد بيانات");return}
- let rows=[["الصنف","الكمية","الوحدة","ما يعادلها بالحبة"],
- ...entries.map(e=>[e.name,e.quantity,e.unit,e.quantity*e.factor])];
- let csv="\uFEFF"+rows.map(r=>r.join(",")).join("\r\n");
- let blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
- let a=document.createElement("a"),url=URL.createObjectURL(blob);
- a.href=url;a.download="تقرير-الجرد.csv";a.click();URL.revokeObjectURL(url);
-}
-
-async function startCamera(){
- if(!("BarcodeDetector" in window)){
-  alert("المتصفح لا يدعم قراءة الباركود بالكاميرا. استخدم قارئ باركود أو الإدخال اليدوي.");return;
- }
- if(!navigator.mediaDevices?.getUserMedia){
-  alert("يجب فتح الموقع عبر HTTPS لتشغيل الكاميرا.");return;
- }
  try{
-  detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128"]});
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
-  let video=document.createElement("video");
-  video.autoplay=true;video.playsInline=true;video.srcObject=stream;
-  let box=document.getElementById("camera");box.innerHTML="";box.appendChild(video);
-  scanning=true;scan(video);
- }catch(e){alert("تعذر تشغيل الكاميرا");}
-}
-
-async function scan(video){
- if(!scanning)return;
- if(video.readyState>=2){
-  try{
-   let codes=await detector.detect(video);
-   if(codes.length){
-    document.getElementById("scanCode").value=codes[0].rawValue;
-    stopCamera();lookup();return;
-   }
-  }catch(e){}
+  stopCamera();
+  cameraTarget=target;
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:"environment"}}
+  });
+  const video=document.getElementById("video");
+  video.srcObject=cameraStream;
+  document.getElementById("cameraBox").style.display="block";
+  await video.play();
+  const detector=new BarcodeDetector({
+   formats:["ean_13","ean_8","upc_a","upc_e","code_128","qr_code"]
+  });
+  cameraTimer=setInterval(async()=>{
+   if(video.readyState<2)return;
+   try{
+    const codes=await detector.detect(video);
+    if(codes.length){
+     document.getElementById(cameraTarget).value=codes[0].rawValue;
+     stopCamera();
+     if(cameraTarget==="scanBarcode")findProduct();
+    }
+   }catch(e){}
+  },400);
+ }catch(e){
+  alert("تعذر تشغيل الكاميرا. تأكد من السماح للمتصفح باستخدامها، وافتح الموقع عبر HTTPS.");
+  stopCamera();
  }
- if(scanning)requestAnimationFrame(()=>scan(video));
 }
 
 function stopCamera(){
- scanning=false;
- if(stream)stream.getTracks().forEach(t=>t.stop());
- stream=null;
- document.getElementById("camera").innerHTML="";
+ if(cameraTimer){clearInterval(cameraTimer);cameraTimer=null}
+ if(cameraStream){
+  cameraStream.getTracks().forEach(t=>t.stop());
+  cameraStream=null;
+ }
+ document.getElementById("cameraBox").style.display="none";
 }
 
-showProducts();showInventory();showReport();conversion();
+renderProducts();
+renderInventory();
+updatePreview();
 </script>
 </body>
 </html>
-
